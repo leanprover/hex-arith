@@ -25,20 +25,15 @@ private def hexArithOTarget (pkg : Package) (src : String) : FetchM (Job FilePat
 
 target hexarithWideO pkg : FilePath := hexArithOTarget pkg "wide_arith.c"
 
-target hexarithGcdO pkg : FilePath := hexArithOTarget pkg "extended_gcd.c"
-
 @[default_target]
 lean_lib HexArith where
   precompileModules := true
 
 lean_lib HexArithNative where
   roots := #[`HexArithNative]
-  globs := #[.one `HexArithNative, .one `HexArith.UInt64.Wide,
-    .one `HexArith.Nat.ExtendedGcd]
+  globs := #[.one `HexArithNative, .one `HexArith.UInt64.Wide]
   precompileModules := true
-  moreLinkObjs := #[hexarithWideO, hexarithGcdO]
-  -- TODO(lean4#15160): remove -lgmp with the local extended_gcd.c adapter.
-  moreLinkArgs := #["-lgmp"]
+  moreLinkObjs := #[hexarithWideO]
 
 lean_lib HexArithTests where
   globs := #[`HexArith.ExtendedGcdTests]
